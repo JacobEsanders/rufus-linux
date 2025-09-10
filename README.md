@@ -42,39 +42,99 @@ This project brings the excellent Rufus user experience to Linux systems, provid
 - **Device Information** display (size, type, USB/removable status)
 - **Input Validation** and error handling throughout
 
-## 📦 Quick Start
+## 🚀 Quick Start - Running Rufus Linux
 
-### Ubuntu/Debian
+### 📥 Install & Run (One-Line Setup)
+
+#### Ubuntu/Debian
 ```bash
-# Install dependencies
-sudo apt-get install build-essential pkg-config libgtk-3-dev dosfstools ntfs-3g e2fsprogs
+# Install, build, and launch GUI
+sudo apt-get update && sudo apt-get install -y build-essential pkg-config libgtk-3-dev dosfstools ntfs-3g e2fsprogs && git clone https://github.com/JacobEsanders/rufus-linux.git && cd rufus-linux && make && sudo ./rufus-linux-gui
+```
 
-# Clone and build
-git clone https://github.com/JacobEsanders/rufus-linux.git
-cd rufus-linux
-make
+#### Fedora/Red Hat
+```bash
+# Install, build, and launch GUI
+sudo dnf install -y gcc pkg-config gtk3-devel dosfstools ntfs-3g e2fsprogs && git clone https://github.com/JacobEsanders/rufus-linux.git && cd rufus-linux && make && sudo ./rufus-linux-gui
+```
 
-# Launch GUI (requires root for device access)
+#### Arch Linux
+```bash
+# Install, build, and launch GUI
+sudo pacman -S gcc pkg-config gtk3 dosfstools ntfs-3g e2fsprogs && git clone https://github.com/JacobEsanders/rufus-linux.git && cd rufus-linux && make && sudo ./rufus-linux-gui
+```
+
+### 🖥️ Running the GUI (Graphical Interface)
+
+After building, launch the graphical interface:
+
+```bash
+# Launch Rufus Linux GUI (recommended for most users)
 sudo ./rufus-linux-gui
+```
 
-# Or use CLI
+**Why sudo?** Root privileges are required to access and format USB devices safely.
+
+### 💻 Using the Command Line Interface
+
+```bash
+# See all available USB drives
 sudo ./rufus-linux --list
-sudo ./rufus-linux --device /dev/sdb --filesystem fat32 --label "MYUSB"
+
+# Format a USB drive (replace /dev/sdb with your device)
+sudo ./rufus-linux --device /dev/sdb --filesystem fat32 --label "MyUSB"
+
+# Write an ISO file to USB drive
+sudo ./rufus-linux --device /dev/sdb --image /path/to/ubuntu-22.04.iso
+
+# Get help with all options
+./rufus-linux --help
 ```
 
-### Fedora/Red Hat
+## 📘 How to Use Rufus Linux
+
+### 🚩 Step 1: Connect Your USB Drive
+Insert your USB drive into an available USB port on your computer.
+
+### 🔍 Step 2: Launch Rufus Linux
+Start the application using one of the methods in the Quick Start section.
+
+### 🧰 Step 3: Choose Your Options
+
+#### Using the GUI:
+1. **Select your USB device** from the dropdown menu (carefully verify it's the correct one!)
+2. **Choose a filesystem format** (FAT32 is most compatible)
+3. **Enter a volume label** (optional)
+4. **Select an ISO file** if you want to create a bootable drive
+5. **Click 'START'** to begin the process
+
+#### Using the CLI:
 ```bash
-sudo dnf install gcc pkg-config gtk3-devel dosfstools ntfs-3g e2fsprogs
-git clone https://github.com/JacobEsanders/rufus-linux.git
-cd rufus-linux && make && sudo ./rufus-linux-gui
+# Format example:
+sudo ./rufus-linux --device /dev/sdX --filesystem fat32 --label "RUFUS_USB"
+
+# Create bootable USB example:
+sudo ./rufus-linux --device /dev/sdX --image /path/to/linux.iso
 ```
 
-### Arch Linux
-```bash
-sudo pacman -S gcc pkg-config gtk3 dosfstools ntfs-3g e2fsprogs
-git clone https://github.com/JacobEsanders/rufus-linux.git
-cd rufus-linux && make && sudo ./rufus-linux-gui
-```
+### ⚠️ Step 4: Confirm and Wait
+Confirm the operation when prompted and wait for the process to complete. Do not disconnect the drive until the operation finishes.
+
+### ⚡ Pro Tips for Using Rufus Linux:
+
+- **Always double-check your device selection** - formatting will erase all data!
+- **Use `sudo ./rufus-linux --list`** to see available drives before starting
+- **FAT32 is the most universally compatible filesystem** for most use cases
+- **For Windows compatibility**, use NTFS format
+- **For Linux systems**, ext4 is recommended
+- **Always safely eject** your USB drive when the operation completes
+
+### 🚨 Important Safety Notes:
+
+- ⚠️ **This tool requires root privileges** - only run it when you need to format USB drives
+- ⚠️ **Formatting will permanently erase all data** on the selected drive
+- ⚠️ **Triple-check device paths** - selecting the wrong device could damage your system
+- ✅ **Only removable drives are shown** for your safety
 
 ## 🖼️ Screenshots
 
